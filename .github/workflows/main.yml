@@ -1,0 +1,34 @@
+# Назва твого автоматичного процесу [cite: 69]
+name: My GitHub Actions Pipeline
+
+# Події, які запускають пайплайн: push або pull_request у гілку main [cite: 70, 71, 72, 73, 74]
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+# Опис завдань, які має виконати GitHub [cite: 76]
+jobs:
+  build:
+    # Використовуємо віртуальну машину з останньою версією Ubuntu [cite: 77, 78]
+    runs-on: ubuntu-latest
+
+    steps:
+      # Крок 1: Копіюємо код із репозиторію на віртуальну машину [cite: 79, 80]
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      # Крок 2: Встановлюємо Node.js (необхідно для твого React-проєкту)
+      - name: Setup Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '18'
+
+      # Крок 3: Встановлюємо залежності (npm install)
+      - name: Install dependencies
+        run: npm install
+
+      # Крок 4: Запускаємо процес побудови (build) [cite: 81, 82]
+      - name: Build code
+        run: npm run build
